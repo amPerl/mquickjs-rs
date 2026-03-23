@@ -1009,7 +1009,7 @@ int js_rem_pio2(double x, double *y)
         return 0;
     }
     if(ix<=0x413921fb) { /* |x| ~<= 2^19*(pi/2), medium size */
-        t  = fabs(x);
+        t  = js_fabs(x);
         if (ix<0x4002d97c) {
             /* |x| < 3pi/4, special case with n=+-1 */
             n = 1;
@@ -1246,7 +1246,7 @@ __kernel_tan(double x, double y, int iy) {
 	if (ix < 0x3e300000) {			/* x < 2**-28 */
 		if ((int) x == 0) {		/* generate inexact */
 			if (((ix | get_low_word(x)) | (iy + 1)) == 0)
-				return one / fabs(x);
+				return one / js_fabs(x);
 			else {
 				if (iy == 1)
                                     return x;
@@ -1454,7 +1454,7 @@ double js_asin(double x)
             }
 	}
 	/* 1> |x|>= 0.5 */
-	w = one-fabs(x);
+	w = one-js_fabs(x);
 	t = w*0.5;
 	r = R(t);
 	s = js_sqrt(t);
@@ -1530,7 +1530,7 @@ double js_acos(double x)
             r = R(z);
 	    return pio2_hi - (x - (pio2_lo-x*r));
 	} else  {
-	    z = (one-fabs(x))*0.5;
+	    z = (one-js_fabs(x))*0.5;
             r = R(z);
 	    s = js_sqrt(z);
             if (hx<0) {		/* x < -0.5 */
@@ -1628,7 +1628,7 @@ double js_atan(double x)
 	    }
 	    id = -1;
 	} else {
-	x = fabs(x);
+	x = js_fabs(x);
 	if (ix < 0x3ff30000) {		/* |x| < 1.1875 */
 	    if (ix < 0x3fe60000) {	/* 7/16 <=|x|<11/16 */
 		id = 0; x = (2.0*x-one)/(2.0+x); 
@@ -1744,7 +1744,7 @@ double js_atan2(double y, double x)
         } else if(hx<0&&k<-60) {
             z=0.0; 	/* |y|/x < -2**60 */
         } else {
-            z=js_atan(fabs(y/x));		/* safe to do y/x */
+            z=js_atan(js_fabs(y/x));		/* safe to do y/x */
         }
  done:
 	switch (m) {
@@ -2173,7 +2173,7 @@ double js_pow(double x, double y)
 	    }
 	}
 
-	ax   = fabs(x);
+	ax   = js_fabs(x);
     /* special value of x */
 	if(lx==0) {
 	    if(ix==0x7ff00000||ix==0||ix==0x3ff00000){

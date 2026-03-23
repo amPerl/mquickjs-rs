@@ -993,7 +993,7 @@ static JSValue __JS_NewFloat64(JSContext *ctx, double d)
     } else
 #ifdef JS_USE_SHORT_FLOAT
     /* Note: this test is false for NaN */
-    if (fabs(d) >= 0x1p-127 && fabs(d) <= 0x1p+128) {
+    if (js_fabs(d) >= 0x1p-127 && js_fabs(d) <= 0x1p+128) {
         return js_to_short_float(d);
     } else
 #endif
@@ -6286,7 +6286,7 @@ JSValue JS_Call(JSContext *ctx, int call_flags)
                     dr = -js_get_short_float(op1);
                 float_result:
                     /* for efficiency, we don't try to store it as a short integer */
-                    if (likely(fabs(dr) >= 0x1p-127 && fabs(dr) <= 0x1p+128)) {
+                    if (likely(js_fabs(dr) >= 0x1p-127 && js_fabs(dr) <= 0x1p+128)) {
                         val = js_to_short_float(dr);
                     } else if (dr == 0.0) {
                         if (float64_as_uint64(dr) != 0) {
@@ -13173,7 +13173,7 @@ JSValue js_number_toFixed(JSContext *ctx, JSValue *this_val,
         return JS_EXCEPTION;
     if (f < 0 || f > 100)
         return JS_ThrowRangeError(ctx, "invalid number of digits");
-    if (fabs(d) >= 1e21) {
+    if (js_fabs(d) >= 1e21) {
         flags = JS_DTOA_FORMAT_FREE;
     } else {
         flags = JS_DTOA_FORMAT_FRAC;
