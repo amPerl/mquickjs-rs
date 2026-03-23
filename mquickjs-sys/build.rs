@@ -151,15 +151,41 @@ fn main() {
     println!("cargo:rerun-if-changed={}", atom_header.display());
     println!("cargo:rerun-if-changed={}", stdlib_source.display());
 
-    let bindings = bindgen::Builder::default()
+    let target = env::var("TARGET").unwrap_or_default();
+
+    let mut builder = bindgen::Builder::default()
         .header(wrapper.to_string_lossy())
         .clang_arg(format!("-I{}", mquickjs_dir.display()))
         .clang_arg(format!("-I{}", out_dir.display()))
+        .use_core()
+        .ctypes_prefix("core::ffi")
         .allowlist_type("JS.*")
         .allowlist_function("JS_.*")
         .allowlist_var("JS_.*")
         .allowlist_var("js_stdlib")
-        .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()))
+        .parse_callbacks(Box::new(bindgen::CargoCallbacks::new()));
+
+    // For cross-compilation targets (e.g. xtensa-esp32s3-none-elf), use the
+    // C compiler's sysroot so bindgen's libclang can find libc headers like
+    // <inttypes.h> and <stdint.h>.
+    if target != host {
+        let cc_build = cc::Build::new();
+        let compiler = cc_build.get_compiler();
+        let sysroot_output = Command::new(compiler.path())
+            .args(compiler.args())
+            .arg("-print-sysroot")
+            .output();
+        if let Ok(output) = sysroot_output {
+            let sysroot = String::from_utf8_lossy(&output.stdout).trim().to_string();
+            if !sysroot.is_empty() {
+                builder = builder
+                    .clang_arg(format!("--sysroot={}", sysroot))
+                    .clang_arg(format!("-I{}/include", sysroot));
+            }
+        }
+    }
+
+    let bindings = builder
         .generate()
         .expect("unable to generate bindings");
 
@@ -185,6 +211,8 @@ fn main() {
     } else {
         build.flag_if_supported("-std=c99");
         build.flag_if_supported("-O2");
+        // Xtensa requires long calls for code that spans > 256KB
+        build.flag_if_supported("-mlongcalls");
     }
 
     build.compile("mquickjs");
