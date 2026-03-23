@@ -204,6 +204,10 @@ fn main() {
     build.file(&stdlib_source);
     build.file(manifest_dir.join("src").join("stdlib_stubs.c"));
 
+    if !cfg!(feature = "dump") {
+        build.define("MQUICKJS_NO_DUMP", None);
+    }
+
     let compiler = build.get_compiler();
     if compiler.is_like_msvc() {
         build.define("_CRT_SECURE_NO_WARNINGS", None);

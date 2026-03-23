@@ -22,6 +22,10 @@ include = [
 
 [dependencies]
 
+[features]
+default = ["dump"]
+dump = []
+
 [build-dependencies]
 bindgen = "0.71"
 cc = "1.0"

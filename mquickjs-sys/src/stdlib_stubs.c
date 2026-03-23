@@ -11,6 +11,7 @@ void JS_SetHostCallback(JSHostCallback callback) {
     host_callback = callback;
 }
 
+__attribute__((weak))
 JSValue js_print(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     (void)ctx;
     (void)this_val;
@@ -19,6 +20,7 @@ JSValue js_print(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     return JS_UNDEFINED;
 }
 
+__attribute__((weak))
 JSValue js_gc(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     (void)ctx;
     (void)this_val;
@@ -27,6 +29,7 @@ JSValue js_gc(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     return JS_UNDEFINED;
 }
 
+__attribute__((weak))
 JSValue js_date_now(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     (void)ctx;
     (void)this_val;
@@ -35,6 +38,7 @@ JSValue js_date_now(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) 
     return JS_UNDEFINED;
 }
 
+__attribute__((weak))
 JSValue js_performance_now(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     (void)ctx;
     (void)this_val;
@@ -43,6 +47,7 @@ JSValue js_performance_now(JSContext *ctx, JSValue *this_val, int argc, JSValue 
     return JS_UNDEFINED;
 }
 
+__attribute__((weak))
 JSValue js_load(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     if (host_callback) {
         return host_callback(ctx, this_val, argc, argv);
@@ -50,6 +55,7 @@ JSValue js_load(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     return JS_UNDEFINED;
 }
 
+__attribute__((weak))
 JSValue js_setTimeout(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     (void)ctx;
     (void)this_val;
@@ -58,6 +64,7 @@ JSValue js_setTimeout(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv
     return JS_UNDEFINED;
 }
 
+__attribute__((weak))
 JSValue js_clearTimeout(JSContext *ctx, JSValue *this_val, int argc, JSValue *argv) {
     (void)ctx;
     (void)this_val;

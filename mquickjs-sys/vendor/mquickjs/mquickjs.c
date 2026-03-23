@@ -1414,6 +1414,7 @@ static BOOL is_valid_len4_utf8(const uint8_t *buf)
     return (((buf[0] & 0xf) << 6) | (buf[1] & 0x3f)) >= 0x10;
 }
 
+#ifdef JS_DUMP
 static __maybe_unused void dump_string_pos_cache(JSContext *ctx)
 {
     int i;
@@ -1430,6 +1431,7 @@ static __maybe_unused void dump_string_pos_cache(JSContext *ctx)
         }
     }
 }
+#endif
 
 /* an UTF-8 position is the byte position multiplied by 2. One is
    added when the corresponding UTF-16 character represents the left

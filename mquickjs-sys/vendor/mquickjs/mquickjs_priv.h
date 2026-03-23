@@ -5,7 +5,9 @@
 #include "mquickjs.h"
 #include "libm.h"
 
+#ifndef MQUICKJS_NO_DUMP
 #define JS_DUMP /* 2.6 kB */
+#endif
 //#define DUMP_EXEC
 //#define DUMP_FUNC_BYTECODE /* dump the bytecode of each compiled function */
 //#define DUMP_REOP /* dump regexp bytecode */
